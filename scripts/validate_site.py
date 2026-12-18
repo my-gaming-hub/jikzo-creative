@@ -81,4 +81,14 @@ for table in ("user_roles", "enquiries"):
     if f"alter table public.{table} enable row level security" not in base:
         fail(f"row-level security is not enabled for {table}")
 
-print("PASS: HTML structure, static IDs, internal links, labels, inline script extraction and database RLS checks.")
+
+DOWNLOADS = ROOT / "downloads.html"
+if not DOWNLOADS.exists():
+    fail("downloads.html is missing")
+downloads_source = DOWNLOADS.read_text(encoding="utf-8")
+module_match = re.search(r'<script type="module">([\\s\\S]*?)</script>', downloads_source)
+if not module_match:
+    fail("downloads.html module script is missing or not closed")
+Path("/tmp/jikzo-downloads-module.js").write_text(module_match.group(1), encoding="utf-8")
+
+print("PASS: homepage checks, Downloads module extraction, and database RLS checks.")
