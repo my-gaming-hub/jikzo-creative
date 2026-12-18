@@ -86,7 +86,7 @@ DOWNLOADS = ROOT / "downloads.html"
 if not DOWNLOADS.exists():
     fail("downloads.html is missing")
 downloads_source = DOWNLOADS.read_text(encoding="utf-8")
-module_match = re.search(r'<script type="module">([\\s\\S]*?)</script>', downloads_source)
+module_match = re.search(r'<script type="module">(.*?)</script>', downloads_source, re.S)
 if not module_match:
     fail("downloads.html module script is missing or not closed")
 Path("/tmp/jikzo-downloads-module.js").write_text(module_match.group(1), encoding="utf-8")
