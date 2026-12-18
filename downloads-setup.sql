@@ -13,6 +13,7 @@ create table if not exists public.digital_products (
  created_by uuid references auth.users(id) on delete set null,
  created_at timestamptz not null default now()
 );
+alter table public.digital_products add column if not exists screenshot_urls text[] not null default '{}';
 alter table public.digital_products enable row level security;
 revoke all on public.digital_products from anon,authenticated;
 grant select on public.digital_products to anon,authenticated;
