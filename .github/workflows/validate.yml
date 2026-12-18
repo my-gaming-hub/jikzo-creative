@@ -25,3 +25,4 @@ jobs:
         run: |
           python scripts/validate_site.py
           node --check /tmp/jikzo-inline.js
+          node --check --input-type=module < /tmp/jikzo-downloads-module.js
