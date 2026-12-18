@@ -21,4 +21,74 @@ menu.addEventListener("click",e=>{if(e.target.closest("a"))close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 })();
 </script>
+
+<script id="jikzo-paypal-checkout">
+(() => {
+  const endpoint = "https://ylniprnidsrmnicjzayx.supabase.co/functions/v1/jikzo-paypal";
+  const shop = document.getElementById("grid");
+  if (!shop) return;
+
+  async function callCheckout(payload) {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Checkout could not be started. Please try again.");
+    return data;
+  }
+
+  shop.addEventListener("click", async (event) => {
+    const button = event.target.closest("a.buy");
+    if (!button) return;
+    event.preventDefault();
+    const card = button.closest(".product");
+    const product = card?.querySelector("h2")?.textContent?.trim();
+    if (!product) return alert("We could not identify this product. Please refresh the shop.");
+    const original = button.textContent;
+    button.textContent = "Loading…";
+    button.style.pointerEvents = "none";
+    try {
+      const data = await callCheckout({ action: "create", product });
+      const confirmed = confirm(
+        product + "\n\nShop price: R" + data.priceZar +
+        "\nPayPal checkout: US$" + data.priceUsd +
+        "\n\nThe PayPal amount is shown in USD after conversion. Continue to PayPal?"
+      );
+      if (confirmed) window.location.href = data.approvalUrl;
+    } catch (error) {
+      alert(error.message || "Checkout failed. Please try again.");
+    } finally {
+      button.textContent = original;
+      button.style.pointerEvents = "";
+    }
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  const paypalStatus = params.get("paypal");
+  const orderId = params.get("token");
+
+  if (paypalStatus === "return" && orderId) {
+    (async () => {
+      try {
+        const result = await callCheckout({ action: "capture", orderId });
+        if (result.status === "COMPLETED") {
+          alert("Payment successful! Thank you for supporting JIKZO Creative. We will contact you about your order.");
+        } else {
+          alert("PayPal returned payment status: " + result.status + ". Please contact JIKZO before placing another order.");
+        }
+      } catch (error) {
+        alert("We could not confirm the payment automatically. Please contact JIKZO with your PayPal order reference: " + orderId + ". " + (error.message || ""));
+      } finally {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    })();
+  } else if (paypalStatus === "cancel") {
+    alert("Checkout was cancelled. No payment was confirmed.");
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+})();
+</script>
+
 </body></html>
