@@ -27,10 +27,24 @@ img,video{max-width:100%}button,a{touch-action:manipulation}
 }
 @media(max-width:380px){.nav-actions{grid-template-columns:1fr}.hero h1{font-size:2.35rem}.gallery{grid-template-columns:minmax(0,1fr) 50px}.gallery-thumb{width:50px}}
 
+
+/* Compact expandable navigation */
+.nav-menu{position:relative;z-index:20}
+.menu-toggle{min-width:118px;background:linear-gradient(110deg,#2476ff,#20b9e9);border:0}
+.menu-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(360px,calc(100vw - 32px));padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:#101a30;border:1px solid #ffffff28;border-radius:18px;box-shadow:0 18px 55px #0009}
+.menu-panel[hidden]{display:none}
+.menu-panel .btn{width:100%;min-width:0;text-align:center;padding:10px 7px}
+@media(max-width:700px){.nav{align-items:center;flex-direction:row;justify-content:space-between}.nav-menu{width:auto}.menu-panel{right:0;max-height:70vh;overflow:auto}.nav-actions{display:none}}
+
 </style><link rel="stylesheet" href="site-theme.css?v=2">  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9093997734094143"
      crossorigin="anonymous"></script>
 </head><body>
-<header><div class="wrap nav"><a class="brand" href="index.html">JIKZO <span>Creative</span></a><div class="nav-actions"><a class="btn" href="index.html">Home</a><a class="btn" href="downloads.html">Downloads</a><a class="btn" href="shop.html">Shop</a><a class="btn" href="packages.html">Packages</a><a class="btn" href="about.html">About</a><a class="btn" href="portfolio.html">Explore</a><a class="btn" href="reviews.html">Reviews</a><a class="btn" href="faq.html">FAQs</a><a class="btn" href="contact.html">Contact</a><a class="btn" href="account.html">Account</a><a class="btn" href="admin.html">Admin</a><button class="btn" id="accountBtn">Sign in</button><button class="btn primary" id="requestsBtn">My requests</button></div></div></header>
+<header><div class="wrap nav"><a class="brand" href="index.html">JIKZO <span>Creative</span></a><div class="nav-menu">
+<button class="btn menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="menuPanel">☰ Menu</button>
+<nav class="menu-panel" id="menuPanel" aria-label="Marketplace menu" hidden>
+<a class="btn" href="index.html">Home</a><a class="btn" href="downloads.html">Downloads</a><a class="btn" href="shop.html">Shop</a><a class="btn" href="packages.html">Packages</a><a class="btn" href="about.html">About</a><a class="btn" href="portfolio.html">Explore</a><a class="btn" href="reviews.html">Reviews</a><a class="btn" href="faq.html">FAQs</a><a class="btn" href="contact.html">Contact</a><a class="btn" href="account.html">Account</a><a class="btn" href="admin.html">Admin</a><button class="btn" id="accountBtn">Sign in</button><button class="btn primary" id="requestsBtn">My requests</button>
+</nav>
+</div></div></header>
 <main class="wrap"><section class="hero"><div class="kicker">JIKZO Creative marketplace</div><h1>Find the right service.<br><span class="gradient">Start your next project.</span></h1><p class="muted">Browse our creative and digital services, open any listing for details, and request a quote. You can track your request from your account.</p><div class="search-area"><label class="search-label" for="search">What are you looking to create?</label><div class="toolbar"><input id="search" type="search" placeholder="Try logo, flyer, video editing, gaming banner…" aria-label="Search by the service you need"><span class="muted" id="count">Loading services…</span></div><div class="search-examples"><span>Popular searches:</span><button type="button" data-query="logo">Logo</button><button type="button" data-query="youtube thumbnail">YouTube thumbnail</button><button type="button" data-query="video editing">Video editing</button><button type="button" data-query="gaming banner">Gaming banner</button><button type="button" data-query="website">Website</button></div><p class="search-help">Search for the thing you need. We'll show the closest service category.</p></div></section>
 <section><div class="grid" id="catalogue"><div class="empty">Connecting to the service catalogue…</div></div></section>
 <section class="panel hidden" id="myRequests"><div class="row" style="justify-content:space-between;align-items:center"><h2>My project requests</h2><button class="btn" id="hideRequests">Close</button></div><div id="requestList" class="muted">Loading…</div></section>
@@ -42,6 +56,10 @@ img,video{max-width:100%}button,a{touch-action:manipulation}
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
 const db=createClient("https://ylniprnidsrmnicjzayx.supabase.co","sb_publishable_-apNA9fIkidukkp4Xz5Anw_aryBl5gI");
 const $=id=>document.getElementById(id);$("year").textContent=new Date().getFullYear();
+const menuToggle=$("menuToggle"),menuPanel=$("menuPanel");
+menuToggle.addEventListener("click",()=>{const opening=menuPanel.hidden;menuPanel.hidden=!opening;menuToggle.setAttribute("aria-expanded",String(opening));menuToggle.textContent=opening?"✕ Close":"☰ Menu"});
+document.addEventListener("click",e=>{if(!e.target.closest(".nav-menu")){menuPanel.hidden=true;menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰ Menu"}});
+
 let user=null,mode="login",services=[],selected="";
 const fallback=[{slug:"graphic-design",title:"Graphic Design",description:"Flyers, social media graphics, thumbnails and brand visuals.",image_url:"https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=80"},{slug:"video-content",title:"Video & Content",description:"Content planning, creator assets and video concepts.",image_url:"https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=800&q=80"},{slug:"gaming-creative",title:"Gaming Creative",description:"Gaming banners, stream graphics and creator visuals.",image_url:"https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80"},{slug:"web-digital",title:"Web & Digital",description:"Responsive websites, landing pages and digital setup.",image_url:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"}];
 function show(id){$(id).classList.add("show")}function hide(id){$(id).classList.remove("show")}
