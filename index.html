@@ -54,9 +54,18 @@ img,video,svg{max-width:100%}button,a{touch-action:manipulation}
 <link rel="stylesheet" href="site-theme.css?v=2">  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9093997734094143"
      crossorigin="anonymous"></script>
   <meta name="google-site-verification" content="qEACrQOt7ILHOAnprOSt9hL5G2Dr_2wMuOsP7XmugsQ" />
+<style id="jikzo-compact-nav">
+.nav .compact-menu-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #ffffff30;border-radius:999px;padding:11px 18px;background:linear-gradient(110deg,#2476ff,#20c9c0);color:#fff;font:700 15px system-ui;cursor:pointer;min-height:44px}
+.nav .compact-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:9999;width:min(370px,calc(100vw - 28px));max-height:72vh;overflow:auto;padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:#101a30;border:1px solid #ffffff30;border-radius:18px;box-shadow:0 18px 55px #000a}
+.nav .compact-menu[hidden]{display:none!important}
+.nav .compact-menu a,.nav .compact-menu button{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;min-height:44px;padding:9px 8px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0b;color:#f5f8ff;text-decoration:none;font:600 14px system-ui;cursor:pointer}
+.nav .compact-menu a:hover,.nav .compact-menu button:hover{border-color:#42dcff;color:#42dcff}
+header .nav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media(max-width:700px){header .nav{flex-direction:row!important;align-items:center!important}.nav .compact-menu-toggle{flex:0 0 auto}.nav .compact-menu{right:0;left:auto}}
+</style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="index.html">JIKZO <span>Creative</span></a><nav class="links" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="marketplace.html">Services</a><a href="shop.html">Shop</a><a href="downloads.html">Downloads</a><a href="nexora.html">QELVYRO App</a><a href="jikzo-chat.html">JIKZO Chat</a><a href="packages.html">Packages</a><a href="about.html">About</a><a href="portfolio.html">Explore</a><a href="motivation.html">Motivation</a><a href="reviews.html">Reviews</a><a href="faq.html">FAQs</a><a href="contact.html">Contact</a><a href="account.html">Account</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="index.html">JIKZO <span>Creative</span></a><button class="compact-menu-toggle" id="siteMenuToggle" type="button" aria-expanded="false" aria-controls="siteMenu">☰ Menu</button><nav class="compact-menu" id="siteMenu" aria-label="Site navigation" hidden><a href="index.html" aria-current="page">Home</a><a href="marketplace.html">Services</a><a href="shop.html">Shop</a><a href="downloads.html">Downloads</a><a href="nexora.html">QELVYRO App</a><a href="jikzo-chat.html">JIKZO Chat</a><a href="packages.html">Packages</a><a href="about.html">About</a><a href="portfolio.html">Explore</a><a href="motivation.html">Motivation</a><a href="reviews.html">Reviews</a><a href="faq.html">FAQs</a><a href="contact.html">Contact</a><a href="account.html">Account</a></nav></div></header>
 <main>
 <section class="wrap hero">
 <div class="hero-copy"><div class="kicker">Independent creativity · Unlimited ideas</div><h1>Don't just <span class="gradient">exist online.</span><br>Make moves.</h1><p>From bold visuals to gaming creativity and digital experiences, JIKZO helps turn your next idea into something people notice.</p><div class="actions"><a class="btn primary" href="marketplace.html">Explore what we do <span>↗</span></a><a class="btn" href="contact.html">Let's build something</a></div><div class="hero-note"><span class="live-dot"></span> Clear communication. Fair quotes. Creative energy.</div></div>
@@ -97,5 +106,14 @@ document.querySelectorAll("[data-choice]").forEach(btn=>btn.addEventListener("cl
  document.getElementById("pickTitle").textContent=p.title;
  document.getElementById("pickText").textContent=p.text;
 }));
+</script>
+<script id="jikzo-compact-nav-script">
+(()=>{const toggle=document.getElementById("siteMenuToggle"),menu=document.getElementById("siteMenu");if(!toggle||!menu)return;
+const close=()=>{menu.hidden=true;toggle.setAttribute("aria-expanded","false");toggle.textContent="☰ Menu"};
+toggle.addEventListener("click",e=>{e.stopPropagation();const open=menu.hidden;menu.hidden=!open;toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"✕ Close":"☰ Menu"});
+document.addEventListener("click",e=>{if(!e.target.closest(".nav"))close()});
+menu.addEventListener("click",e=>{if(e.target.closest("a"))close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+})();
 </script>
 </body></html>
