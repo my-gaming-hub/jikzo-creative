@@ -153,3 +153,141 @@ a.btn.primary:hover,.btn.primary:hover,button.primary:hover{color:#07121b;filter
 button:disabled,.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
 button:focus-visible,a.btn:focus-visible,.btn:focus-visible{outline:2px solid var(--jk-button-accent);outline-offset:3px}
 @media(max-width:700px){a.btn,button,.btn,[role="button"]{min-height:44px}}
+
+
+/* =========================================================
+   JIKZO CREATIVE — PREMIUM BUSINESS PLATFORM REFRESH
+   Shared visual layer: home, marketplace, customer account,
+   and private owner workspace.
+   ========================================================= */
+:root{
+  --jk-bg:#070b18;
+  --jk-surface:rgba(17,25,49,.78);
+  --jk-surface-strong:#111a32;
+  --jk-stroke:rgba(174,197,255,.15);
+  --jk-text:#f4f7ff;
+  --jk-muted:#aab6d2;
+  --jk-cyan:#52e6f2;
+  --jk-blue:#6487ff;
+  --jk-violet:#9a79ff;
+  --jk-pink:#ed78c8;
+  --jk-glow:0 24px 70px rgba(0,0,0,.36);
+}
+html{background:var(--jk-bg);scroll-behavior:smooth}
+body{
+  color:var(--jk-text)!important;
+  background:
+    radial-gradient(ellipse at 8% 4%,rgba(86,65,190,.24),transparent 34%),
+    radial-gradient(ellipse at 92% 18%,rgba(27,171,198,.16),transparent 30%),
+    radial-gradient(ellipse at 55% 100%,rgba(105,66,180,.12),transparent 38%),
+    #070b18!important;
+  background-attachment:fixed!important;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.17;
+  background-image:radial-gradient(rgba(220,232,255,.7) .6px,transparent .7px);
+  background-size:25px 25px;
+  mask-image:linear-gradient(to bottom,#000,transparent 88%);
+}
+header{
+  position:sticky!important;top:0!important;z-index:100!important;
+  background:rgba(7,11,24,.78)!important;
+  border-bottom:1px solid var(--jk-stroke)!important;
+  backdrop-filter:blur(24px) saturate(155%)!important;
+  box-shadow:0 12px 38px rgba(0,0,0,.18);
+}
+header .nav{min-height:72px!important;border:0!important}
+.brand{font-weight:950!important;letter-spacing:.045em!important}
+.brand span,.gradient{
+  background:linear-gradient(105deg,var(--jk-cyan),#a9a0ff 55%,var(--jk-pink));
+  -webkit-background-clip:text;background-clip:text;color:transparent!important;
+}
+main{position:relative}
+main h1,main h2,main h3{color:#f7f8ff;text-wrap:balance}
+main h1{letter-spacing:-.055em!important}
+main p{color:var(--jk-muted)}
+.kicker,.status{color:var(--jk-cyan)!important}
+.links a,.compact-menu a{transition:background .2s,color .2s,border-color .2s}
+.links a:hover{color:var(--jk-cyan)!important}
+.btn,button,a.btn,[role="button"]{
+  min-height:44px;border-radius:13px!important;
+  transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
+}
+.btn.primary,.primary,a.btn.primary{
+  color:#071321!important;
+  background:linear-gradient(110deg,#8271ff,#35cce5 72%,#67e6c2)!important;
+  border:0!important;box-shadow:0 10px 30px rgba(59,194,224,.2)!important;
+}
+.btn:hover,button:hover{transform:translateY(-2px)}
+.panel,.card,.tile,.item,.faq,.step,.stat,.chooser,.recommend,.feature-band,
+.price-card,.newsletter-panel,.dialog{
+  border:1px solid var(--jk-stroke)!important;
+  border-radius:22px!important;
+  background:linear-gradient(145deg,rgba(26,36,69,.86),rgba(12,18,37,.91))!important;
+  box-shadow:var(--jk-glow)!important;
+  backdrop-filter:blur(18px) saturate(135%);
+}
+main .card,main .tile,main .item{overflow:hidden}
+main .card:hover,main .tile:hover{
+  border-color:rgba(82,230,242,.48)!important;
+  box-shadow:0 25px 65px rgba(0,0,0,.42)!important;
+}
+main .card img{
+  width:100%;height:clamp(190px,24vw,285px);object-fit:cover;
+  border-radius:0!important;transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .35s;
+}
+main .card:hover img{transform:scale(1.035);filter:saturate(1.12)}
+main .card-body{padding:clamp(17px,2vw,24px)}
+main input,main textarea,main select,input,textarea,select{
+  color:#f5f7ff!important;background:rgba(5,11,26,.82)!important;
+  border:1px solid rgba(174,197,255,.2)!important;border-radius:13px!important;
+}
+main input:focus,main textarea:focus,main select:focus{
+  outline:0!important;border-color:var(--jk-cyan)!important;
+  box-shadow:0 0 0 3px rgba(82,230,242,.12)!important;
+}
+main .hero{position:relative}
+main .hero:after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(82,230,242,.5),rgba(154,121,255,.5),transparent);
+}
+main .grid{gap:18px}
+main .section{scroll-margin-top:92px}
+main .panel,main .card,main .tile{min-width:0}
+main .status{overflow-wrap:anywhere}
+footer{
+  border-top:1px solid var(--jk-stroke)!important;
+  color:var(--jk-muted)!important;
+  background:linear-gradient(180deg,transparent,rgba(5,9,22,.55));
+}
+footer a:hover{color:var(--jk-cyan)!important}
+/* Customer account and owner workspace */
+.account-layout{gap:clamp(24px,5vw,58px)!important}
+.account-layout .panel,.orders-panel,#gate,.dashboard .panel{border-radius:24px!important}
+.account-layout .intro h1{font-size:clamp(2.7rem,6vw,4.6rem)!important}
+.mode-switch{background:rgba(4,9,22,.7)!important;border-color:var(--jk-stroke)!important}
+.mode-switch button.active{background:linear-gradient(110deg,#7667f3,#249fca)!important}
+.field label{color:#dce6ff!important}
+.item{overflow-wrap:anywhere}
+.item p{color:var(--jk-muted)!important}
+#dashboard .panel{margin-block:18px}
+#adminEnquiries,#adminOrders,#adminServices,#adminReviews,#orders{display:grid;gap:12px}
+#adminEnquiries .item,#adminOrders .item,#adminServices .item,#adminReviews .item,#orders .item{
+  margin:0!important;background:rgba(5,11,26,.42)!important;
+}
+.overlay{background:rgba(2,5,15,.78)!important;backdrop-filter:blur(12px)}
+.dialog{max-width:min(620px,calc(100vw - 28px))!important}
+@media(max-width:760px){
+  header .nav{min-height:64px!important}
+  main .grid{gap:14px}
+  main .card img{height:clamp(175px,52vw,230px)}
+  .account-layout{grid-template-columns:1fr!important;gap:22px!important}
+  .account-layout .intro{text-align:center}
+  .account-layout .intro p{margin-inline:auto}
+  .account-layout .benefit{justify-content:center}
+  #dashboard .panel{padding:17px!important}
+  main .hero{padding-block:38px 22px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
