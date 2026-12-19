@@ -20,15 +20,34 @@
 
 </style><link rel="stylesheet" href="site-theme.css?v=6">
 <style id="jikzo-landscape-layout">
-@media (orientation:landscape) and (min-width:650px) and (max-height:600px){
- html,body{min-height:100%;} header{position:sticky;top:0;}
- header .wrap,.wrap{width:min(calc(100% - 40px),1240px);max-width:1240px;margin-inline:auto;}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));}
- .bento{grid-template-columns:repeat(2,minmax(0,1fr));}
- .account-layout{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;}
- .compact-menu{max-height:calc(100dvh - 84px);}
+/* JIKZO: overflow safety (all orientations, only stops content spilling out) */
+body{overflow-x:hidden}
+img,video,canvas{max-width:100%;height:auto}
+svg{max-width:100%}
+input,select,textarea,button{max-width:100%}
+.grid>*,.bento>*,.account-layout>*{min-width:0}
+
+/* JIKZO: landscape, wider content area (phones, tablets, desktop) */
+@media (orientation:landscape) and (min-width:650px){
+  body:not(.narrow-page) .wrap{width:min(calc(100% - 40px),1240px);max-width:1240px;margin-inline:auto}
 }
-@media (orientation:landscape) and (min-width:900px){header .wrap,.wrap{width:min(calc(100% - 64px),1320px);max-width:1320px;}}
+@media (orientation:landscape) and (min-width:900px){
+  body:not(.narrow-page) .wrap{width:min(calc(100% - 64px),1320px);max-width:1320px}
+}
+
+/* JIKZO: landscape on phones (short screens) */
+@media (orientation:landscape) and (min-width:650px) and (max-height:600px){
+  header .nav{padding-block:6px}
+  .hero{min-height:auto;padding-block:24px}
+  .grid,.bento{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+  .account-layout{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .nav .compact-menu{
+    width:min(540px,calc(100vw - 28px));
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    max-height:calc(100vh - 76px);
+    max-height:calc(100dvh - 76px);
+  }
+}
 </style>
 </head><body><header><div class="wrap nav"><a class="brand" href="index.html">JIKZO <span>Creative</span></a><nav><a class="btn" href="downloads.html">Downloads</a> <a class="btn" href="private-owner-documents.html">Private documents</a> <a class="btn" href="admin.html">Site admin</a> <button class="btn" id="logout">Sign out</button></nav></div></header><main class="wrap"><section class="hero"><div class="eyebrow">PRIVATE OWNER WORKSPACE</div><h1>Welcome back,<br><span class="green">JIKZO Owner.</span></h1><p class="muted">Your control centre for downloads, publishing and performance.</p><p class="status" id="status">Verifying owner access…</p></section><section id="dashboard" class="hidden"><div class="stats"><article class="stat"><strong id="productCount">—</strong><span>Published downloads</span></article><article class="stat"><strong id="downloadCount">—</strong><span>Total downloads recorded</span></article><article class="stat"><strong id="latestCount">—</strong><span>Downloads in the last 7 days</span></article></div><section class="panel"><div class="eyebrow">CATALOGUE MANAGEMENT</div><h2>Your products</h2><p class="muted">Edit listing details, hide a product, or remove it from the catalogue.</p><div id="products">Loading products…</div><p class="status" id="manageStatus"></p><a class="btn" href="downloads.html">＋ Upload a new download</a></section><section class="panel"><div class="eyebrow">BUSINESS INQUIRIES</div><h2>Promotion requests</h2><p class="muted">Review app and game promotion enquiries. Agree on placement and payment directly before publishing any sponsored listing.</p><div id="sponsorRequests">Loading promotion requests…</div><p class="status" id="sponsorManageStatus"></p></section></section><section class="panel" id="gate"><h2>Owner access required</h2><p class="muted">Sign in with the JIKZO owner account configured for this project.</p><a class="btn" href="account.html">Go to sign in</a></section></main><script type="module">
 import{createClient}from"https://esm.sh/@supabase/supabase-js@2";

@@ -107,17 +107,33 @@ header .nav{position:relative;display:flex;flex-direction:row;align-items:center
 </style>
 
 <style id="jikzo-landscape-layout">
-@media (orientation:landscape) and (min-width:650px) and (max-height:600px){
-  html,body{min-height:100%;}
-  header{position:sticky;top:0;}
-  header .wrap,.wrap{width:min(calc(100% - 40px),1240px);max-width:1240px;margin-inline:auto;}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));}
-  .bento{grid-template-columns:repeat(2,minmax(0,1fr));}
-  .account-layout{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;}
-  .compact-menu{max-height:calc(100dvh - 84px);}
+/* JIKZO: overflow safety (all orientations, only stops content spilling out) */
+body{overflow-x:hidden}
+img,video,canvas{max-width:100%;height:auto}
+svg{max-width:100%}
+input,select,textarea,button{max-width:100%}
+.grid>*,.bento>*,.account-layout>*{min-width:0}
+
+/* JIKZO: landscape, wider content area (phones, tablets, desktop) */
+@media (orientation:landscape) and (min-width:650px){
+  body:not(.narrow-page) .wrap{width:min(calc(100% - 40px),1240px);max-width:1240px;margin-inline:auto}
 }
 @media (orientation:landscape) and (min-width:900px){
-  header .wrap,.wrap{width:min(calc(100% - 64px),1320px);max-width:1320px;}
+  body:not(.narrow-page) .wrap{width:min(calc(100% - 64px),1320px);max-width:1320px}
+}
+
+/* JIKZO: landscape on phones (short screens) */
+@media (orientation:landscape) and (min-width:650px) and (max-height:600px){
+  header .nav{padding-block:6px}
+  .hero{min-height:auto;padding-block:24px}
+  .grid,.bento{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+  .account-layout{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .nav .compact-menu{
+    width:min(540px,calc(100vw - 28px));
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    max-height:calc(100vh - 76px);
+    max-height:calc(100dvh - 76px);
+  }
 }
 </style>
 </head>
