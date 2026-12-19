@@ -50,6 +50,44 @@ img,video,svg{max-width:100%}button,a{touch-action:manipulation}
 }
 @media(max-width:380px){.stats{grid-template-columns:1fr}.hero h1{font-size:2.55rem}.links{gap:6px}.links a{font-size:.78rem;padding:7px 9px}}
 
+
+/* JIKZO app-like refresh */
+:root{--glass-line:rgba(255,255,255,.13)}
+body{background:#070a16!important;padding-bottom:78px}
+header{position:sticky!important;top:0;z-index:80;background:rgba(7,10,22,.78)!important;backdrop-filter:blur(22px) saturate(150%);border-bottom:1px solid var(--glass-line)}
+.nav{min-height:70px}
+.tile,.chooser,.recommend,.feature-band,.stat,.step,.price-card,.newsletter-panel{background:linear-gradient(145deg,rgba(31,39,72,.72),rgba(12,17,36,.76))!important;border:1px solid var(--glass-line)!important;backdrop-filter:blur(18px) saturate(140%);box-shadow:0 18px 55px #0005}
+.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.price-card{position:relative;padding:25px;border:1px solid var(--glass-line);border-radius:24px;overflow:hidden;transition:transform .25s,border-color .25s}
+.price-card:hover{transform:translateY(-7px);border-color:#52f0e4a6}
+.price-card.featured{border-color:#52f0e477;box-shadow:0 20px 65px #1c9eb833}
+.price-label{display:inline-block;padding:6px 10px;border:1px solid #52f0e455;border-radius:999px;color:var(--cyan);font-size:.72rem;font-weight:900;letter-spacing:.12em}
+.price{font-size:2.5rem;letter-spacing:-.06em;font-weight:950;margin:12px 0 3px}
+.price small{font-size:.9rem;color:var(--muted);letter-spacing:0;font-weight:600}
+.price-card ul{list-style:none;padding:0;margin:20px 0;color:#d6d9ef}
+.price-card li{padding:8px 0;border-bottom:1px solid #ffffff12}
+.price-card li:before{content:"✓";color:var(--cyan);font-weight:900;margin-right:9px}
+.price-card .btn{width:100%;margin-top:10px}
+.newsletter-panel{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding:clamp(24px,5vw,44px);border:1px solid var(--glass-line);border-radius:28px}
+.newsletter-form{display:flex;gap:9px;flex-wrap:wrap}
+.newsletter-form input{flex:1 1 190px;min-width:0;background:#080e20;border:1px solid #ffffff2b;border-radius:14px;padding:14px;color:#fff}
+.newsletter-form button{min-height:48px}
+.newsletter-note{color:var(--muted);font-size:.8rem;margin-top:10px}
+.app-bottom-nav{display:none}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:800px){.price-grid{grid-template-columns:1fr}.newsletter-panel{grid-template-columns:1fr}.hero{min-height:0}}
+@media(max-width:700px){
+ body{padding-bottom:88px}.wrap{width:calc(100% - 28px)}.hero{padding:38px 0 22px}
+ .hero h1{font-size:clamp(2.7rem,13vw,4.2rem)}
+ .app-bottom-nav{position:fixed;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;left:10px;right:10px;bottom:10px;z-index:1000;padding:8px;border:1px solid #ffffff24;border-radius:22px;background:rgba(10,15,32,.86);backdrop-filter:blur(22px) saturate(160%);box-shadow:0 15px 50px #0009}
+ .app-bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:15px;color:#cbd3ed;font-size:.68rem;font-weight:750}
+ .app-bottom-nav a span:first-child{font-size:1.15rem}
+ .app-bottom-nav a:hover{background:#52f0e41b;color:var(--cyan)}
+ .price-card{padding:22px}.section{padding:42px 0}
+}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
 </style>
 <link rel="stylesheet" href="site-theme.css?v=2">  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9093997734094143"
      crossorigin="anonymous"></script>
@@ -88,6 +126,11 @@ header .nav{position:relative;display:flex;align-items:center;justify-content:sp
 <section class="wrap section"><div class="feature-band"><div class="kicker">A little motivation goes a long way</div><h2>Keep your vision alive. <span class="gradient">Keep moving.</span></h2><p>Take a break, reset your mindset and get inspired with faith-based motivational videos from Daily Mind Shift.</p><div class="actions"><a class="btn primary" href="motivation.html">Enter the motivation zone ↗</a><a class="btn" href="https://www.youtube.com/@dailymindshift-h6y" target="_blank" rel="noopener">Visit YouTube</a></div></div></section>
 <section class="wrap section"><div class="section-head"><div><div class="kicker">No confusion. Just a clear start.</div><h2>Three steps. <span class="gradient">One big idea.</span></h2></div><a class="btn" href="about.html">How JIKZO works ↗</a></div><div class="steps"><article class="step"><b>STEP 01</b><h3>Explore</h3><p>Find the service that matches what you want to create.</p></article><article class="step"><b>STEP 02</b><h3>Tell us</h3><p>Share your idea, goals and any details that matter.</p></article><article class="step"><b>STEP 03</b><h3>Let's make it real</h3><p>We'll discuss the scope, timeline and quote before work begins.</p></article></div></section>
 <section class="wrap section" style="padding-top:0"><div class="feature-band"><div class="kicker">Ready when you are</div><h2>Your next big thing starts with <span class="gradient">one click.</span></h2><p>Explore the marketplace or tell us what you're imagining. Let's build something worth showing off.</p><div class="actions"><a class="btn primary" href="marketplace.html">Open marketplace ↗</a><a class="btn" href="contact.html">Contact JIKZO</a></div></div></section>
+<section class="wrap section reveal" id="pricing"><div class="section-head"><div><div class="kicker">Simple starting points</div><h2>Clear options. <span class="gradient">No surprises.</span></h2></div><p>Choose a starting package. We'll confirm the exact scope and final quote before any work begins.</p></div><div class="price-grid">
+<article class="price-card"><span class="price-label">QUICK START</span><h3>Starter</h3><div class="price">R99 <small>/ from</small></div><p class="muted">A simple starting point for a small creative task.</p><ul><li>One small design request</li><li>One revision round</li><li>Digital delivery</li></ul><a class="btn" href="contact.html">Get started ↗</a></article>
+<article class="price-card featured"><span class="price-label">POPULAR START</span><h3>Creator</h3><div class="price">R299 <small>/ from</small></div><p class="muted">More room to shape a consistent creator or brand look.</p><ul><li>Creative bundle</li><li>Two revision rounds</li><li>Priority discussion</li></ul><a class="btn primary" href="contact.html">Choose Creator ↗</a></article>
+<article class="price-card"><span class="price-label">MADE TO FIT</span><h3>Custom</h3><div class="price">Let's talk</div><p class="muted">For websites, larger projects and custom digital work.</p><ul><li>Scope built around your idea</li><li>Clear quote before work</li><li>Timeline agreed upfront</li></ul><a class="btn" href="contact.html">Request a quote ↗</a></article></div><p class="newsletter-note">Prices are starting points in South African rand. Final pricing depends on the requested work and confirmed scope.</p></section>
+<section class="wrap section reveal" id="newsletter"><div class="newsletter-panel"><div><div class="kicker">Stay in the loop</div><h2>Good ideas, <span class="gradient">straight to your inbox.</span></h2><p class="muted">Get JIKZO updates, new digital drops, creative tips and launch announcements.</p></div><div><form class="newsletter-form" id="newsletterForm"><input type="email" id="newsletterEmail" placeholder="Enter your email address" aria-label="Email address" required><button class="btn primary" type="submit">Join newsletter ↗</button></form><p class="newsletter-note" id="newsletterStatus" aria-live="polite">No spam. Unsubscribe whenever you want.</p></div></div></section>
 </main>
 <footer><div class="wrap">© <span class="year"></span> JIKZO Creative · <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="admin.html">Admin</a></div></footer>
 <script>
@@ -115,5 +158,9 @@ document.addEventListener("click",e=>{if(!e.target.closest(".nav"))close()});
 menu.addEventListener("click",e=>{if(e.target.closest("a"))close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 })();
+</script>
+<nav class="app-bottom-nav" aria-label="Quick navigation"><a href="index.html"><span>⌂</span><span>Home</span></a><a href="marketplace.html"><span>▦</span><span>Explore</span></a><a href="downloads.html"><span>⇩</span><span>Downloads</span></a><a href="account.html"><span>◉</span><span>Account</span></a></nav>
+<script>
+(()=>{const sections=document.querySelectorAll("main .section,main .hero");sections.forEach(el=>el.classList.add("reveal"));if("IntersectionObserver"in window){const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");ob.unobserve(e.target)}}),{threshold:.08});sections.forEach(el=>ob.observe(el))}else sections.forEach(el=>el.classList.add("visible"));const form=document.getElementById("newsletterForm");if(form)form.addEventListener("submit",e=>{e.preventDefault();const status=document.getElementById("newsletterStatus");status.textContent="Thanks! Newsletter delivery still needs to be connected to an email service.";status.style.color="var(--cyan)";});})();
 </script>
 </body></html>
