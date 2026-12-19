@@ -51,10 +51,7 @@ img,video{max-width:100%}button,a{touch-action:manipulation}
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
 const db=createClient("https://ylniprnidsrmnicjzayx.supabase.co","sb_publishable_-apNA9fIkidukkp4Xz5Anw_aryBl5gI");
 const $=id=>document.getElementById(id);$("year").textContent=new Date().getFullYear();
-const menuToggle=$("menuToggle"),menuPanel=$("menuPanel");
-menuToggle.addEventListener("click",()=>{const opening=menuPanel.hidden;menuPanel.hidden=!opening;menuToggle.setAttribute("aria-expanded",String(opening));menuToggle.textContent=opening?"✕ Close":"☰ Menu"});
-document.addEventListener("click",e=>{if(!e.target.closest(".nav-menu")){menuPanel.hidden=true;menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰ Menu"}});
-menuPanel.addEventListener("click",e=>{if(e.target.closest("a")){menuPanel.hidden=true;menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰ Menu"}});
+
 
 let user=null,mode="login",services=[],selected="";
 const fallback=[{slug:"graphic-design",title:"Graphic Design",description:"Flyers, social media graphics, thumbnails and brand visuals.",image_url:"https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=80"},{slug:"video-content",title:"Video & Content",description:"Content planning, creator assets and video concepts.",image_url:"https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=800&q=80"},{slug:"gaming-creative",title:"Gaming Creative",description:"Gaming banners, stream graphics and creator visuals.",image_url:"https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80"},{slug:"web-digital",title:"Web & Digital",description:"Responsive websites, landing pages and digital setup.",image_url:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"}];
