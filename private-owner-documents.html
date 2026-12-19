@@ -1,19 +1,56 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#06130d"><meta name="robots" content="noindex,nofollow"><title>Private Legal Documents | JIKZO Creative</title><link rel="stylesheet" href="site-theme.css?v=3"><style>
-:root{color-scheme:dark;--bg:#050b08;--panel:#101914;--line:#ffffff20;--text:#f4fff7;--muted:#a5b6aa;--green:#22e879}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 0%,#07532c88,transparent 42%),var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}.wrap{width:min(900px,calc(100% - 30px));margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}a{color:var(--green);text-decoration:none}.brand{font-weight:950;color:white}.brand span{color:var(--green)}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:#ffffff0b;color:white;font-weight:750;cursor:pointer}.hero{padding:42px 0 18px}.eyebrow{font-size:.75rem;letter-spacing:.16em;color:var(--green);font-weight:900}.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;margin:10px 0}.muted{color:var(--muted)}.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#142219,#0b120d);padding:22px;margin:16px 0 30px}.document{white-space:pre-wrap;overflow-wrap:anywhere;background:#080f0b;border:1px solid var(--line);border-radius:13px;padding:18px;font:15px/1.8 ui-monospace,SFMono-Regular,monospace;color:#e8f4eb}.status{min-height:24px;color:var(--green)}.hidden{display:none!important}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.warning{color:#ffd38b;font-size:.9rem}@media(max-width:600px){.panel{padding:15px}.nav{align-items:flex-start;flex-direction:column}.actions{display:grid;grid-template-columns:1fr}.btn{min-height:45px}}
-</style></head><body><header><div class="wrap nav"><a class="brand" href="owner-dashboard.html">JIKZO <span>Creative</span></a><a class="btn" href="owner-dashboard.html">Back to owner dashboard</a></div></header><main class="wrap"><section class="hero"><div class="eyebrow">PRIVATE OWNER RECORD</div><h1>Legal documents</h1><p class="muted">This record is available only to the JIKZO owner account. It is stored in the private Supabase database, not in the public website files.</p><p id="status" class="status">Checking owner access…</p></section><section id="gate" class="panel hidden"><h2>Owner access required</h2><p class="muted" id="gateMessage">Sign in using the authorised JIKZO owner account.</p><a class="btn" href="account.html">Go to sign in</a></section><section id="record" class="panel hidden"><div class="eyebrow">OWNERSHIP DECLARATION</div><h2 id="docTitle">JIKZO Creative — Exclusive Property & Ownership Declaration</h2><p class="muted">Saved as an unsigned declaration. Review it and sign a printed or properly executed copy when ready.</p><div id="docBody" class="document" contenteditable="true" role="textbox" aria-label="Editable ownership declaration" spellcheck="true"></div><div class="actions"><button class="btn" id="save">Save changes</button><button class="btn" id="reload">Reload saved copy</button></div><p class="status" id="saveStatus" aria-live="polite"></p><p class="warning">Security note: the page itself is not secret; database access is restricted by Supabase authentication and row-level security.</p></section></main><script type="module">
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070a16"><meta name="robots" content="noindex,nofollow">
+<title>Private Owner Record | JIKZO Creative</title><link rel="stylesheet" href="site-theme.css?v=4">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#070a16;color:#f7f7ff;font:16px/1.65 system-ui,sans-serif}.wrap{width:min(820px,calc(100% - 30px));margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid #ffffff24}.brand{font-weight:950;color:#fff;text-decoration:none}.brand span{color:#52f0e4}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #ffffff30;border-radius:12px;padding:11px 16px;background:#ffffff0b;color:#fff;font-weight:750;text-decoration:none;cursor:pointer;min-height:46px}.hero{padding:38px 0 16px}.eyebrow{font-size:.75rem;letter-spacing:.16em;color:#52f0e4;font-weight:900}.hero h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.08;margin:8px 0}.muted{color:#b5bad3}.panel{border:1px solid #ffffff24;border-radius:20px;background:linear-gradient(145deg,#1a1b39,#101326);padding:clamp(16px,4vw,26px);margin:16px 0 30px}.document{display:block;width:100%;min-height:380px;resize:vertical;background:#090e20;color:#f7f7ff;border:1px solid #ffffff30;border-radius:13px;padding:16px;font:15px/1.8 ui-monospace,monospace}.document:focus{outline:2px solid #52f0e4;outline-offset:2px}.status{min-height:25px;overflow-wrap:anywhere}.hidden{display:none!important}.warning{font-size:.86rem;color:#b5bad3}.actions{margin-top:14px}@media(max-width:600px){.nav{align-items:flex-start;flex-direction:column}.btn{width:100%}.hero{padding-top:28px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="owner-dashboard.html">JIKZO <span>Creative</span></a><a class="btn" href="owner-dashboard.html">Back to owner dashboard</a></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">PRIVATE OWNER RECORD</div><h1>Ownership declaration</h1><p class="muted">Only an authenticated JIKZO admin can read or change this document. The record is stored in the private database, not in public website files.</p><p id="status" class="status" role="status" aria-live="polite">Checking owner access…</p></section>
+<section id="gate" class="panel hidden"><h2>Owner access required</h2><p id="gateMessage" class="muted">Sign in using the authorised JIKZO owner account.</p><a class="btn" href="account.html">Go to sign in</a></section>
+<section id="record" class="panel hidden"><div class="eyebrow">JIKZO CREATIVE · LEGAL RECORD</div><h2>Exclusive Property &amp; Ownership Declaration</h2><p class="muted">This is an editable saved copy. It remains unsigned until you sign a properly executed copy.</p><label for="docBody">Declaration text</label><textarea id="docBody" class="document" spellcheck="true" placeholder="Paste your completed ownership declaration here…"></textarea><div class="actions"><button class="btn" id="save" type="button">Save declaration</button></div><p id="saveStatus" class="status" role="status" aria-live="polite"></p><p class="warning">Security note: the page address is not secret. Supabase authentication and row-level security protect the stored document.</p></section>
+</main>
+<script type="module">
 import{createClient}from"https://esm.sh/@supabase/supabase-js@2";
 const db=createClient("https://ylniprnidsrmnicjzayx.supabase.co","sb_publishable_-apNA9fIkidukkp4Xz5Anw_aryBl5gI");
-const $=id=>document.getElementById(id);let docId=null;
-async function start(){
- const {data:{session}}=await db.auth.getSession();
- if(!session){$("status").textContent="Please sign in to verify owner access.";$("gate").classList.remove("hidden");return}
+const $=id=>document.getElementById(id);let docId=null;let busy=false;
+function showGate(message){$("record").classList.add("hidden");$("gate").classList.remove("hidden");$("status").textContent=message}
+async function verifyAndLoad(){
+ $("gate").classList.add("hidden");$("record").classList.add("hidden");$("status").textContent="Checking owner access…";
+ const {data:{session},error:sessionError}=await db.auth.getSession();
+ if(sessionError){showGate("Could not verify your sign-in. Please reload and try again.");return}
+ if(!session){showGate("Please sign in to your JIKZO owner account.");return}
  const {data:role,error}=await db.from("user_roles").select("role").eq("user_id",session.user.id).maybeSingle();
- if(error||role?.role!=="admin"){$("status").textContent="Access denied.";$("gateMessage").textContent="This account is not authorised to view private owner documents.";$("gate").classList.remove("hidden");return}
- $("status").textContent="Owner account verified.";$("record").classList.remove("hidden");await loadDoc();
+ if(error||role?.role!=="admin"){showGate("Access denied. This account is not authorised to view private owner documents.");return}
+ $("status").textContent="Owner account verified."; $("record").classList.remove("hidden");await loadDoc();
 }
-async function loadDoc(){const {data,error}=await db.from("owner_documents").select("id,title,body").eq("slug","exclusive-ownership-declaration").maybeSingle();if(error){$("saveStatus").textContent="Private document setup is not complete: "+error.message;return}if(!data){docId=null;$("docTitle").textContent="JIKZO Creative — Exclusive Property & Ownership Declaration";$("docBody").textContent="";$("saveStatus").textContent="Private storage is ready. Paste your completed declaration here, then tap Save changes.";return}docId=data.id;$("docTitle").textContent=data.title;$("docBody").textContent=data.body;$("saveStatus").textContent="Saved copy loaded."}
-$("save").onclick=async()=>{if(!$("docBody").textContent.trim()){$("saveStatus").textContent="Paste the declaration before saving.";return}const payload={body:$("docBody").textContent,updated_at:new Date().toISOString()};const result=docId?await db.from("owner_documents").update(payload).eq("id",docId):await db.from("owner_documents").insert({slug:"exclusive-ownership-declaration",title:$("docTitle").textContent,...payload}).select("id").single();if(!docId&&!result.error)docId=result.data.id;$("saveStatus").textContent=result.error?"Save failed: "+result.error.message:"Your private declaration has been saved."};
-$("reload").onclick=loadDoc;
-db.auth.onAuthStateChange(()=>{location.reload()});start();
-</script></body></html>
+async function loadDoc(){
+ $("saveStatus").textContent="Loading saved declaration…";
+ const {data,error}=await db.from("owner_documents").select("id,title,body").eq("slug","exclusive-ownership-declaration").maybeSingle();
+ if(error){$("saveStatus").textContent="Could not load the private record. Check that the database setup SQL has been run.";return}
+ docId=data?.id??null;$("docBody").value=data?.body??"";
+ $("saveStatus").textContent=data?"Saved declaration loaded.": "Private storage is ready. Paste your declaration and save it here.";
+}
+$("save").addEventListener("click",async()=>{
+ if(busy)return;const body=$("docBody").value.trim();
+ if(!body){$("saveStatus").textContent="The declaration is empty. Paste the text before saving.";return}
+ busy=true;$("save").disabled=true;$("save").textContent="Saving…";$("saveStatus").textContent="Saving securely…";
+ try{
+  const payload={body,updated_at:new Date().toISOString()};
+  let result;
+  if(docId){result=await db.from("owner_documents").update(payload).eq("id",docId).select("id").single()}
+  else{result=await db.from("owner_documents").insert({slug:"exclusive-ownership-declaration",title:"JIKZO Creative — Exclusive Property & Ownership Declaration",...payload}).select("id").single()}
+  if(result.error)throw result.error;
+  docId=result.data.id;$("saveStatus").textContent="Saved successfully. Your private declaration is stored.";
+ }catch(error){$("saveStatus").textContent="Save failed. "+(error.message||"Please check your connection and database permissions.")}
+ finally{busy=false;$("save").disabled=false;$("save").textContent="Save declaration"}
+});
+db.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){docId=null;$("docBody").value="";showGate("You have signed out. Sign in again to access this record.")}else if(event==="SIGNED_IN"){verifyAndLoad()}});
+verifyAndLoad();
+</script>
+</body></html>
