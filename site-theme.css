@@ -82,3 +82,50 @@ footer{background:linear-gradient(180deg,transparent,#08081766)}
  main .thumbs img,main .gallery-thumbs img{height:64px;width:64px}
 }
 @media(prefers-reduced-motion:reduce){main>section,main>article{animation:none}}
+
+
+/* JIKZO layout refinement — consistent rhythm, readable widths and mobile behaviour */
+:root{--jk-content:1160px;--jk-gutter:clamp(18px,4vw,34px);--jk-space:clamp(34px,6vw,72px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:88px}
+body{min-width:320px;overflow-x:hidden;font-size:16px;line-height:1.65}
+.wrap{width:min(var(--jk-content),calc(100% - var(--jk-gutter)*2))!important;margin-inline:auto!important}
+header{position:sticky!important;top:0!important;z-index:100!important}
+header .nav{min-height:70px!important;flex-wrap:nowrap!important}
+main{width:min(var(--jk-content),calc(100% - var(--jk-gutter)*2))!important;margin-inline:auto!important}
+main>section{margin-inline:0}
+main .hero,main .intro{padding-block:clamp(42px,7vw,84px) clamp(24px,4vw,42px)}
+main .section{padding-block:clamp(24px,4vw,42px) var(--jk-space)}
+main h1{max-width:900px;font-size:clamp(2.35rem,6.2vw,4.65rem);line-height:1.04;letter-spacing:-.055em}
+main h2{font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.18;letter-spacing:-.035em}
+main h3{line-height:1.25}
+main p{max-width:72ch;line-height:1.7}
+main .grid,main .bento{gap:clamp(12px,2vw,22px)}
+main .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+main .card,main .tile,main .item,main .panel{min-width:0}
+main .card-body,main .product-body{padding:clamp(15px,2vw,22px)}
+main .btn,main button{min-height:44px}
+main .btn{padding:10px 18px}
+main form{min-width:0}
+main input,main textarea,main select{width:100%;min-width:0}
+main img,main video,main iframe{max-width:100%}
+footer{margin-top:clamp(30px,5vw,60px);padding-block:24px!important}
+footer .wrap{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+@media(max-width:760px){
+ html{scroll-padding-top:76px}
+ header{position:sticky!important}
+ header .nav{min-height:64px!important}
+ main .hero,main .intro{padding-block:40px 22px}
+ main .section{padding-block:20px 42px}
+ main .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+ main .card:hover,main .tile:hover{transform:none}
+ main .card img{height:clamp(160px,48vw,230px)}
+}
+@media(max-width:480px){
+ :root{--jk-gutter:16px}
+ body{font-size:15px}
+ main h1{font-size:clamp(2.2rem,11vw,3.2rem)}
+ main .grid{grid-template-columns:1fr}
+ main .panel{padding:18px}
+ footer .wrap{align-items:flex-start}
+}
