@@ -93,12 +93,16 @@ header{position:sticky!important;top:0;z-index:80;background:rgba(7,10,22,.78)!i
      crossorigin="anonymous"></script>
   <meta name="google-site-verification" content="qEACrQOt7ILHOAnprOSt9hL5G2Dr_2wMuOsP7XmugsQ" />
 <style id="jikzo-compact-nav">
-.nav .compact-menu-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #ffffff30;border-radius:999px;padding:11px 18px;background:linear-gradient(110deg,#2476ff,#20c9c0);color:#fff;font:700 15px system-ui;cursor:pointer;min-height:44px}
-.nav .compact-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:9999;width:min(370px,calc(100vw - 28px));max-height:72vh;overflow:auto;padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:#101a30;border:1px solid #ffffff30;border-radius:18px;box-shadow:0 18px 55px #000a}
+header{position:sticky;top:0;z-index:1000;overflow:visible;background:rgba(7,10,22,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+header .nav{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+.nav .compact-menu-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #ffffff30;border-radius:999px;padding:11px 18px;background:linear-gradient(110deg,#2476ff,#20c9c0);color:#fff;font:700 15px system-ui;cursor:pointer;min-height:44px;touch-action:manipulation}
+.nav .compact-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:1001;width:min(370px,calc(100vw - 28px));max-height:72vh;max-height:72dvh;overflow:auto;padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:#101a30;border:1px solid #ffffff30;border-radius:18px;box-shadow:0 18px 55px #000a}
 .nav .compact-menu[hidden]{display:none!important}
-.nav .compact-menu a,.nav .compact-menu button{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;min-height:44px;padding:9px 8px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0b;color:#f5f8ff;text-decoration:none;font:600 14px system-ui;cursor:pointer}
-.nav .compact-menu a:hover,.nav .compact-menu button:hover{border-color:#42dcff;color:#42dcff}
-header .nav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav .compact-menu a{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;min-height:44px;padding:9px 8px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0b;color:#f5f8ff;text-decoration:none;font:600 14px system-ui}
+.nav .compact-menu a:hover{background:#ffffff18;border-color:#52f0e4}
+.nav .compact-menu a[aria-current="page"]{background:#2476ff33;border-color:#2476ff;color:#52f0e4}
+.nav .compact-menu-toggle:hover{filter:brightness(1.1)}
+.nav .compact-menu-toggle:focus-visible,.nav .compact-menu a:focus-visible{outline:2px solid #52f0e4;outline-offset:2px}
 @media(max-width:700px){header .nav{flex-direction:row!important;align-items:center!important}.nav .compact-menu-toggle{flex:0 0 auto}.nav .compact-menu{right:0;left:auto}}
 </style>
 </head>
@@ -143,12 +147,30 @@ document.querySelectorAll("[data-choice]").forEach(btn=>btn.addEventListener("cl
 }));
 </script>
 <script id="jikzo-compact-nav-script">
-(()=>{const toggle=document.getElementById("siteMenuToggle"),menu=document.getElementById("siteMenu");if(!toggle||!menu)return;
-const close=()=>{menu.hidden=true;toggle.setAttribute("aria-expanded","false");toggle.textContent="☰ Menu"};
-toggle.addEventListener("click",e=>{e.stopPropagation();const open=menu.hidden;menu.hidden=!open;toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"✕ Close":"☰ Menu"});
-document.addEventListener("click",e=>{if(!e.target.closest(".nav"))close()});
-menu.addEventListener("click",e=>{if(e.target.closest("a"))close()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+(()=> {
+  const toggle = document.getElementById("siteMenuToggle");
+  const menu = document.getElementById("siteMenu");
+  if (!toggle || !menu || toggle.dataset.menuReady) return;
+  toggle.dataset.menuReady = "1";
+
+  const setOpen = open => {
+    menu.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent = open ? "✕ Close" : "☰ Menu";
+  };
+
+  toggle.addEventListener("click", e => { e.stopPropagation(); setOpen(menu.hidden); });
+  document.addEventListener("click", e => { if (!e.target.closest(".nav")) setOpen(false); });
+  menu.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !menu.hidden) { setOpen(false); toggle.focus(); }
+  });
+  window.addEventListener("pageshow", () => setOpen(false));
+
+  const here = location.pathname.split("/").pop() || "index.html";
+  menu.querySelectorAll("a").forEach(a => {
+    if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page");
+  });
 })();
 </script>
 
