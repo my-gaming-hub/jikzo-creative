@@ -11,15 +11,34 @@
 </style>
 <link rel="stylesheet" href="site-theme.css?v=6"><style id="jikzo-unified-navigation">.nav{position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;min-height:70px!important;flex-wrap:nowrap!important}.nav .compact-menu-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #ffffff30;border-radius:999px;padding:10px 17px;background:linear-gradient(110deg,#2476ff,#20c9c0);color:#fff;font:700 14px system-ui;cursor:pointer;min-height:44px}.nav .compact-menu{position:absolute;right:0;top:calc(100% + 9px);z-index:9999;width:min(340px,calc(100vw - 32px));max-height:75vh;overflow:auto;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:7px;background:#101a30;border:1px solid #ffffff30;border-radius:18px;box-shadow:0 18px 55px #000a}.nav .compact-menu[hidden]{display:none!important}.nav .compact-menu a,.nav .compact-menu button{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;min-height:44px;padding:9px 8px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0b;color:#f5f8ff;text-decoration:none;font:600 14px system-ui;cursor:pointer}.nav .compact-menu a:hover,.nav .compact-menu button:hover{border-color:#42dcff;color:#42dcff}@media(max-width:700px){header .nav{flex-direction:row!important;align-items:center!important}.nav .compact-menu-toggle{flex:0 0 auto}}</style>
 <style id="jikzo-landscape-layout">
-@media (orientation:landscape) and (min-width:650px) and (max-height:600px){
- html,body{min-height:100%;} header{position:sticky;top:0;}
- header .wrap,.wrap{width:min(calc(100% - 40px),1240px);max-width:1240px;margin-inline:auto;}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));}
- .bento{grid-template-columns:repeat(2,minmax(0,1fr));}
- .account-layout{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;}
- .compact-menu{max-height:calc(100dvh - 84px);}
+/* JIKZO: overflow safety (all orientations, only stops content spilling out) */
+body{overflow-x:hidden}
+img,video,canvas{max-width:100%;height:auto}
+svg{max-width:100%}
+input,select,textarea,button{max-width:100%}
+.grid>*,.bento>*,.account-layout>*{min-width:0}
+
+/* JIKZO: landscape, wider content area (phones, tablets, desktop) */
+@media (orientation:landscape) and (min-width:650px){
+  body:not(.narrow-page) .wrap{width:min(calc(100% - 40px),1240px);max-width:1240px;margin-inline:auto}
 }
-@media (orientation:landscape) and (min-width:900px){header .wrap,.wrap{width:min(calc(100% - 64px),1320px);max-width:1320px;}}
+@media (orientation:landscape) and (min-width:900px){
+  body:not(.narrow-page) .wrap{width:min(calc(100% - 64px),1320px);max-width:1320px}
+}
+
+/* JIKZO: landscape on phones (short screens) */
+@media (orientation:landscape) and (min-width:650px) and (max-height:600px){
+  header .nav{padding-block:6px}
+  .hero{min-height:auto;padding-block:24px}
+  .grid,.bento{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+  .account-layout{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .nav .compact-menu{
+    width:min(540px,calc(100vw - 28px));
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    max-height:calc(100vh - 76px);
+    max-height:calc(100dvh - 76px);
+  }
+}
 </style>
 </head>
 <body>
