@@ -129,3 +129,27 @@ footer .wrap{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
  main .panel{padding:18px}
  footer .wrap{align-items:flex-start}
 }
+
+
+/* JIKZO unified button system — v4 */
+:root{--jk-button-bg:rgba(255,255,255,.07);--jk-button-border:rgba(255,255,255,.22);--jk-button-text:#f7f7ff;--jk-button-accent:#52f0e4}
+a.btn,button,.btn,[role="button"]{
+ box-sizing:border-box;min-height:44px;border:1px solid var(--jk-button-border);
+ border-radius:12px;padding:10px 16px;background:var(--jk-button-bg);
+ color:var(--jk-button-text);font:700 .92rem/1.25 system-ui,-apple-system,Segoe UI,sans-serif;
+ text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
+ gap:8px;cursor:pointer;touch-action:manipulation;
+ transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+a.btn:hover,button:hover,.btn:hover,[role="button"]:hover{
+ border-color:var(--jk-button-accent);color:var(--jk-button-accent);
+ background:rgba(82,240,228,.09);transform:translateY(-1px);box-shadow:0 7px 22px #0003;
+}
+a.btn.primary,.btn.primary,button.primary{
+ border-color:transparent;background:linear-gradient(110deg,#7664ff,#20c9d6 75%,#62e7b3);
+ color:#07121b;box-shadow:0 8px 24px #32d8d722;
+}
+a.btn.primary:hover,.btn.primary:hover,button.primary:hover{color:#07121b;filter:brightness(1.07)}
+button:disabled,.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+button:focus-visible,a.btn:focus-visible,.btn:focus-visible{outline:2px solid var(--jk-button-accent);outline-offset:3px}
+@media(max-width:700px){a.btn,button,.btn,[role="button"]{min-height:44px}}
