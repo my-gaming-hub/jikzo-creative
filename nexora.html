@@ -10,6 +10,18 @@
 :root{color-scheme:dark;--bg:#080817;--panel:#15172f;--line:#ffffff24;--text:#f7f7ff;--muted:#b5bad4;--cyan:#52f0e4;--violet:#8a6cff}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 10%,#34205c88,transparent 35%),radial-gradient(ellipse at 90% 80%,#064b5980,transparent 35%),var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}.wrap{width:min(850px,calc(100% - 36px));margin:auto}.nav{padding:22px 0;border-bottom:1px solid var(--line)}a{color:var(--cyan);text-decoration:none}.brand{font-weight:900;color:white;letter-spacing:.04em}.brand span{color:var(--cyan)}main{padding:70px 0}.eyebrow{color:var(--cyan);font-size:.78rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase}.panel{margin-top:22px;padding:clamp(25px,6vw,48px);border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#191a3aee,#101226ee);box-shadow:0 25px 90px #0006}.logo{width:86px;height:86px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(140deg,#6d5cff,#13c9d7);color:#07121b;font-size:2rem;font-weight:1000;box-shadow:0 12px 35px #20d7d733}h1{font-size:clamp(2.7rem,8vw,5rem);line-height:1;letter-spacing:-.06em;margin:24px 0 15px}.gradient{background:linear-gradient(100deg,#fff,var(--cyan),#b18aff);background-clip:text;color:transparent}.lead{font-size:1.1rem;color:var(--muted);max-width:650px}.btn{display:inline-flex;align-items:center;justify-content:center;margin-top:22px;padding:14px 22px;border-radius:999px;background:linear-gradient(110deg,#6d5cff,#13c9d7 70%,#42e6b6);color:#07121b;font-weight:900}.status{margin-top:25px;padding:15px 17px;border:1px solid #f0bd4a66;border-radius:14px;background:#f0bd4a12;color:#ffe2a3}.small{color:var(--muted);font-size:.9rem;margin-top:22px}ul{color:var(--muted);padding-left:22px}footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.9rem}
 </style>
+
+<style id="jikzo-landscape-layout">
+@media (orientation:landscape) and (min-width:650px) and (max-height:600px){
+ html,body{min-height:100%;} header{position:sticky;top:0;}
+ header .wrap,.wrap{width:min(calc(100% - 40px),1240px);max-width:1240px;margin-inline:auto;}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .bento{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .account-layout{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;}
+ .compact-menu{max-height:calc(100dvh - 84px);}
+}
+@media (orientation:landscape) and (min-width:900px){header .wrap,.wrap{width:min(calc(100% - 64px),1320px);max-width:1320px;}}
+</style>
 </head>
 <body>
 <header class="wrap nav"><a class="brand" href="index.html">JIKZO <span>Creative</span></a></header>
